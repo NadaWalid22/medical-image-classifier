@@ -1,0 +1,45 @@
+# Training configuration for Medical Chest X-ray Classifier
+
+data:
+  data_dir: "data/images"
+  csv_path: "data/Data_Entry_2017.csv"
+  num_workers: 4
+  train_ratio: 0.70
+  val_ratio: 0.15
+  # test_ratio is implicitly 1 - train_ratio - val_ratio = 0.15
+
+model:
+  name: "resnet50"          # options: resnet50, efficientnet
+  num_classes: 14
+  pretrained: true
+  dropout: 0.5
+
+training:
+  image_size: 224
+  batch_size: 32
+  epochs: 30
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  early_stopping_patience: 7
+
+optimizer:
+  name: "adam"              # options: adam, adamw, sgd
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+
+scheduler:
+  name: "cosine"            # CosineAnnealingLR
+  T_max: 30                 # equals epochs
+  eta_min: 1.0e-6
+
+checkpoints:
+  checkpoints_dir: "results/checkpoints"
+  save_best_only: true
+
+logging:
+  use_wandb: false
+  wandb_project: "chest-xray-classifier"
+  wandb_entity: null        # set to your W&B username if use_wandb is true
+  log_interval: 10          # log every N batches
+
+seed: 42
